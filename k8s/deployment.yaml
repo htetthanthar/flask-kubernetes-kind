@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-milestone
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-milestone
+  template:
+    metadata:
+      labels:
+        app: devops-milestone
+    spec:
+      containers:
+      - name: app
+        image: devops-milestone:stage1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 2
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
